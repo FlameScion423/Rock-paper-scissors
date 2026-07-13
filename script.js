@@ -21,8 +21,8 @@ function getComputerChoice(){
 }
 
 //player choice
-const computerSelection = getComputerChoice();
-const humanSelection = getHumanChoice();
+let computerSelection = ""
+let humanSelection = ""
 
 function getHumanChoice(){
     //function prompts user to pick rock, paper, or scissors
@@ -33,8 +33,7 @@ function getHumanChoice(){
     }while(!choices.includes(humanChoice));
     return humanChoice;
 }
-console.log(humanSelection);
-console.log(computerSelection);
+
 //initialize score
 let computerScore = 0;
 let humanScore = 0;
@@ -54,3 +53,13 @@ function playRound(humanChoice, computerChoice){
         computerScore++;
     }
 }
+function playGame(){
+    computerSelection = getComputerChoice();
+    humanSelection = getHumanChoice();
+    playRound(humanSelection, computerSelection);
+}
+for(let i = 0; i < 5; i++){
+    alert("round " + (i + 1));
+    playGame();
+}
+console.log("final score:\ncomputer : " + computerScore + "\n player : " + humanScore);
