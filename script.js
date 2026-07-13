@@ -43,6 +43,14 @@ let humanScore = 0;
 
 function playRound(humanChoice, computerChoice){
     if(humanChoice === computerChoice){
-        console.log()
+        console.log("draw !! you both played " + humanChoice);
+    }
+    else if((humanChoice === "rock" && computerChoice === "scissors") || (humanChoice === "paper" && computerChoice === "rock") || (humanChoice === "scissors" && computerChoice === "paper")){
+        console.log("You win! " + humanChoice + " beats " + computerChoice);
+        humanScore++;
+    }
+    else{
+        console.log("You lose! " + humanChoice + " loses to " + computerChoice)
+        computerScore++;
     }
 }
