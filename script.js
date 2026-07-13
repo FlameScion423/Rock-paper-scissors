@@ -1,18 +1,48 @@
 //Computer choice logic
 
-// choose a random number using math.random * 100 and take the rest after dividing by 3
-let computerChoiceNb = Math.floor(100 * Math.random()) % 3;
-let computerChoice = "";
+function getComputerChoice(){
+    // choose a random number using math.random * 100 and take the rest after dividing by 3
+    let computerChoiceNb = Math.floor(100 * Math.random()) % 3;
+    let computerChoice = "";
 
-//if 0 -> rock, 1 -> paper, 2 -> scissors
-switch(computerChoiceNb){
-    case 0:
-        computerChoice = "Rock";
-        break;
-    case 1:
-        computerChoice = "Paper";
-        break;
-    case 2:
-        computerChoice = "Scissors";
-        break;
+    //if 0 -> rock, 1 -> paper, 2 -> scissors
+    switch(computerChoiceNb){
+        case 0:
+            computerChoice = "rock";
+            break;
+        case 1:
+            computerChoice = "paper";
+            break;
+        case 2:
+            computerChoice = "scissors";
+            break;
+    }
+    return computerChoice;
+}
+
+//player choice
+const computerSelection = getComputerChoice();
+const humanSelection = getHumanChoice();
+
+function getHumanChoice(){
+    //function prompts user to pick rock, paper, or scissors
+    let choices = ["rock", "paper", "scissors"];
+    let humanChoice = "";
+    do{
+        humanChoice = prompt("choose rock, paper, or scissors").toLowerCase();
+    }while(!choices.includes(humanChoice));
+    return humanChoice;
+}
+console.log(humanSelection);
+console.log(computerSelection);
+//initialize score
+let computerScore = 0;
+let humanScore = 0;
+
+//playing a round
+
+function playRound(humanChoice, computerChoice){
+    if(humanChoice === computerChoice){
+        console.log()
+    }
 }
