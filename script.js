@@ -59,8 +59,5 @@ function playGame(){
     humanSelection = getHumanChoice();
     playRound(humanSelection, computerSelection);
 }
-for(let i = 0; i < 5; i++){
-    alert("round " + (i + 1));
-    playGame();
-}
+
 console.log("final score:\ncomputer : " + computerScore + "\n player : " + humanScore);
