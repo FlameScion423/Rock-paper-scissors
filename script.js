@@ -22,16 +22,9 @@ function getComputerChoice(){
 
 //player choice
 let computerSelection = ""
-let humanSelection = ""
 
 //new human choice lgic
-const choice = document.querySelectorAll("button");
-choice.forEach(element => {
 
-    element.addEventListener("click", () =>{ 
-        playRound(element.value, getComputerChoice())
-    });
-});
 
 // function getHumanChoice(){  i just dont want to remove this but its outdated
 //     //function prompts user to pick rock, paper, or scissors
@@ -47,26 +40,35 @@ choice.forEach(element => {
 let computerScore = 0;
 let humanScore = 0;
 
+const result = document.querySelector(".result");
+
+const choice = document.querySelectorAll("button");
+choice.forEach(element => {
+
+    element.addEventListener("click", () =>{ 
+        playRound(element.value, getComputerChoice());
+    });
+});
+
 //playing a round
 
 function playRound(humanChoice, computerChoice){
     if(humanChoice === computerChoice){
-        console.log("draw !! you both played " + humanChoice);
+        result.textContent = ("draw !! you both played " + humanChoice);
 
     }
-    else if((humanChoice === "rock" && computerChoice === "scissors") || (humanChoice === "paper" && computerChoice === "rock") || (humanChoice === "scissors" && computerChoice === "paper")){
-        console.log("You win! " + humanChoice + " beats " + computerChoice);
+    else if((humanChoice === "rock" && computerChoice === "scissors") ||
+            (humanChoice === "paper" && computerChoice === "rock") ||
+            (humanChoice === "scissors" && computerChoice === "paper")){
+        result.textContent = ("You win! " + humanChoice + " beats " + computerChoice);
         humanScore++;
     }
     else{
-        console.log("You lose! " + humanChoice + " loses to " + computerChoice)
+        result.textContent = ("You lose! " + humanChoice + " loses to " + computerChoice)
         computerScore++;
     }
-}
-function playGame(){
-    computerSelection = getComputerChoice();
-    humanSelection = getHumanChoice();
-    playRound(humanSelection, computerSelection);
+    // humanSelection = getHumanChoice();
+    // playRound(humanSelection, computerSelection);
 }
 
 console.log("final score:\ncomputer : " + computerScore + "\n player : " + humanScore);
