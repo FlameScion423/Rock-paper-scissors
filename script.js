@@ -39,7 +39,10 @@ let computerSelection = ""
 //initialize score
 let computerScore = 0;
 let humanScore = 0;
-
+function resetScore(){
+    computerScore = 0;
+    humanScore = 0;
+}
 const result = document.querySelector(".result");
 const score = document.querySelector(".score");
 
@@ -54,11 +57,22 @@ displayScore(computerScore, humanScore);
 //playing a round
 function displayScore(computerScore, humanScore){
     score.textContent = "Player : " + humanScore + " Computer : " + computerScore;
+    if(humanScore === 5 && computerScore === 5){
+        result.textContent = "Player and computer have both reached 5 points !!! IT'S A DRAW !"
+        resetScore();
+    }
+    else if(humanScore === 5){
+        result.textContent = "Player has reached 5 points !!! YOU WIN !";
+        resetScore();
+    } else if (computerScore === 5){
+        result.textContent = "Computer has reached 5 points !!! YOU LOSE !";
+        resetScore();
+    }
 }
 
 function playRound(humanChoice, computerChoice){
     if(humanChoice === computerChoice){
-        result.textContent = ("draw !! you both played " + humanChoice);
+        result.textContent = ("draw! you both played " + humanChoice);
         humanScore++;
         computerScore++;
     }
