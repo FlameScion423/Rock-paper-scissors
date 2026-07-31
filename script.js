@@ -41,6 +41,7 @@ let computerScore = 0;
 let humanScore = 0;
 
 const result = document.querySelector(".result");
+const score = document.querySelector(".score");
 
 const choice = document.querySelectorAll("button");
 choice.forEach(element => {
@@ -49,13 +50,17 @@ choice.forEach(element => {
         playRound(element.value, getComputerChoice());
     });
 });
-
+displayScore(computerScore, humanScore);
 //playing a round
+function displayScore(computerScore, humanScore){
+    score.textContent = "Player : " + humanScore + " Computer : " + computerScore;
+}
 
 function playRound(humanChoice, computerChoice){
     if(humanChoice === computerChoice){
         result.textContent = ("draw !! you both played " + humanChoice);
-
+        humanScore++;
+        computerScore++;
     }
     else if((humanChoice === "rock" && computerChoice === "scissors") ||
             (humanChoice === "paper" && computerChoice === "rock") ||
@@ -67,8 +72,7 @@ function playRound(humanChoice, computerChoice){
         result.textContent = ("You lose! " + humanChoice + " loses to " + computerChoice)
         computerScore++;
     }
-    // humanSelection = getHumanChoice();
-    // playRound(humanSelection, computerSelection);
+    displayScore(computerScore, humanScore);
 }
 
 console.log("final score:\ncomputer : " + computerScore + "\n player : " + humanScore);
