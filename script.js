@@ -24,15 +24,24 @@ function getComputerChoice(){
 let computerSelection = ""
 let humanSelection = ""
 
-function getHumanChoice(){
-    //function prompts user to pick rock, paper, or scissors
-    let choices = ["rock", "paper", "scissors"];
-    let humanChoice = "";
-    do{
-        humanChoice = prompt("choose rock, paper, or scissors").toLowerCase();
-    }while(!choices.includes(humanChoice));
-    return humanChoice;
-}
+//new human choice lgic
+const choice = document.querySelectorAll("button");
+choice.forEach(element => {
+
+    element.addEventListener("click", () =>{ 
+        playRound(element.value, getComputerChoice())
+    });
+});
+
+// function getHumanChoice(){  i just dont want to remove this but its outdated
+//     //function prompts user to pick rock, paper, or scissors
+//     let choices = ["rock", "paper", "scissors"];
+//     let humanChoice = "";
+//     do{
+//         humanChoice = prompt("choose rock, paper, or scissors").toLowerCase();
+//     }while(!choices.includes(humanChoice));
+//     return humanChoice;
+// }
 
 //initialize score
 let computerScore = 0;
